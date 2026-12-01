@@ -74,11 +74,11 @@ var PROGRESS=25; // TIẾN ĐỘ HIỆN TẠI (0-100): sửa số này mỗi khi
 var STEPS=[ // p: mốc phần trăm hoàn thành của giai đoạn
  {t:"Giai đoạn 1",p:25},{t:"Giai đoạn 2",p:50},{t:"Giai đoạn 3",p:75},{t:"Giai đoạn 4",p:100}];
 var SERVICES=[ // ok: true | false
- {n:"Đang dịch chuyển dữ liệu",ok:false},{n:"Tiến hành cài đặt",ok:false},{n:"Kiểm ra giai đoạn cuối",ok:false},{n:"Hoàn tất",ok:true}];
+ {n:"Dịch chuyển dữ liệu",ok:false},{n:"Tiến hành cài đặt",ok:false},{n:"Kiểm ra cuối",ok:false},{n:"Hoàn tất",ok:true}];
 // ====================
 var $=function(i){return document.getElementById(i)},pad=function(n){return String(n).padStart(2,"0")};
 var q=new URLSearchParams(location.search).get("t"),en=new Date(q||END_TIME).getTime(),tm;
-$("chips").innerHTML=SERVICES.map(function(x){return '<span class="chip'+(x.ok?' ok':'')+'"><i></i>'+x.n+' · '+(x.ok?'Hoạt động':'Đang bảo trì')+'</span>'}).join("");
+$("chips").innerHTML=SERVICES.map(function(x){return '<span class="chip'+(x.ok?' ok':'')+'"><i></i>'+x.n+' · '+(x.ok?'Hoạt động':'Đang thực hiện')+'</span>'}).join("");
 $("theme").addEventListener("click",function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark"});
 function renderSteps(p){var prev=0;$("steps").innerHTML=STEPS.map(function(x){
  var c=p>=x.p?"done":(p>prev?"doing":"todo");prev=x.p;
