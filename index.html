@@ -78,7 +78,7 @@ var SERVICES=[ // ok: true | false
 // ====================
 var $=function(i){return document.getElementById(i)},pad=function(n){return String(n).padStart(2,"0")};
 var q=new URLSearchParams(location.search).get("t"),en=new Date(q||END_TIME).getTime(),tm;
-$("chips").innerHTML=SERVICES.map(function(x){return '<span class="chip'+(x.ok?' ok':'')+'"><i></i>'+x.n+' · '+(x.ok?'Hoạt động':'Đang thực hiện')+'</span>'}).join("");
+$("chips").innerHTML=SERVICES.map(function(x){return '<span class="chip'+(x.ok?' ok':'')+'"><i></i>'+x.n+' · '+(x.ok?'Đã thực hiện':'Đang thực hiện')+'</span>'}).join("");
 $("theme").addEventListener("click",function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark"});
 function renderSteps(p){var prev=0;$("steps").innerHTML=STEPS.map(function(x){
  var c=p>=x.p?"done":(p>prev?"doing":"todo");prev=x.p;
