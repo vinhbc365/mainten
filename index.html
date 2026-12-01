@@ -69,12 +69,12 @@ h1{margin-top:22px;font-size:clamp(1.6rem,5vw,2.1rem);font-weight:800;letter-spa
 </main>
 <script>
 // ===== CẤU HÌNH =====
-var END_TIME="2026-10-10T18:00:00+07:00";
+var END_TIME="2026-12-10T18:00:00+07:00";
 var PROGRESS=25; // TIẾN ĐỘ HIỆN TẠI (0-100): sửa số này mỗi khi xong một giai đoạn
 var STEPS=[ // p: mốc phần trăm hoàn thành của giai đoạn
  {t:"Giai đoạn 1",p:25},{t:"Giai đoạn 2",p:50},{t:"Giai đoạn 3",p:75},{t:"Giai đoạn 4",p:100}];
 var SERVICES=[ // ok: true | false
- {n:"Dịch vụ A",ok:false},{n:"Dịch vụ B",ok:false},{n:"Dịch vụ C",ok:false},{n:"Dịch vụ D",ok:true}];
+ {n:"Đang dịch chuyển dữ liệu",ok:false},{n:"Tiến hành cài đặt",ok:false},{n:"Kiểm ra giai đoạn cuối",ok:false},{n:"Hoàn tất",ok:true}];
 // ====================
 var $=function(i){return document.getElementById(i)},pad=function(n){return String(n).padStart(2,"0")};
 var q=new URLSearchParams(location.search).get("t"),en=new Date(q||END_TIME).getTime(),tm;
