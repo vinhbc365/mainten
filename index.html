@@ -474,22 +474,17 @@
   <script>
     // ===== CẤU HÌNH BẢO TRÌ =====
     const END_TIME = "2026-12-10T18:00:00+07:00";
-    const PROGRESS = 25; // Tiến độ hiện tại (0 - 100): cập nhật số này sau mỗi giai đoạn
+
+    // CHỈ CẦN SỬA DUY NHẤT SỐ NÀY SAU MỖI GIAI ĐOẠN (0 | 25 | 50 | 75 | 100)
+ 
+    const PROGRESS = 100;
 
     const STEPS = [
-      // p: mốc phần trăm hoàn thành của từng giai đoạn
-      { t: "Giai đoạn 1", p: 25 },
-      { t: "Giai đoạn 2", p: 50 },
-      { t: "Giai đoạn 3", p: 75 },
-      { t: "Giai đoạn 4", p: 100 }
-    ];
-
-    const TASKS = [
-      // status: "done" (Đã hoàn tất) | "doing" (Đang thực hiện) | "todo" (Chờ thực hiện)
-      { name: "Dịch chuyển dữ liệu", status: "done" },
-      { name: "Tiến hành cài đặt", status: "doing" },
-      { name: "Kiểm tra cuối", status: "todo" },
-      { name: "Hoàn tất", status: "todo" }
+      // p: mốc phần trăm hoàn thành | task: tên hạng mục tương ứng
+      { t: "Giai đoạn 1", task: "Dịch chuyển dữ liệu", p: 25 },
+      { t: "Giai đoạn 2", task: "Tiến hành cài đặt", p: 50 },
+      { t: "Giai đoạn 3", task: "Kiểm tra cuối", p: 75 },
+      { t: "Giai đoạn 4", task: "Hoàn tất", p: 100 }
     ];
 
     const AUTO_RELOAD_MS = 60000; // Tự tải lại sau 60 giây khi đã đến giờ dự kiến
@@ -537,17 +532,13 @@
     });
     syncThemeButton();
 
-    // Render hạng mục thực hiện
-    $("chips").innerHTML = TASKS.map((item) => {
-      const meta = STATUS_META[item.status] || STATUS_META.todo;
-      const cls = meta.cls ? "chip " + meta.cls : "chip";
-      return '<span class="' + cls + '"><i aria-hidden="true"></i>' + esc(item.name) + " · " + meta.label + "</span>";
-    }).join("");
-
-    // Render tiến trình theo mốc %
-    function renderSteps(progress) {
+    // Render đồng bộ cả Tiến trình và Hạng mục thực hiện theo PROGRESS
+    function renderStepsAndTasks(progress) {
       let prev = 0;
-      $("steps").innerHTML = STEPS.map((step) => {
+      const stepsHtml = [];
+      const chipsHtml = [];
+
+      for (const step of STEPS) {
         let state = "todo";
         if (progress >= step.p) {
           state = "done";
@@ -556,15 +547,26 @@
         }
         prev = step.p;
 
-        const suffix =
+        const meta = STATUS_META[state];
+        const stepSuffix =
           state === "done"
             ? " · Hoàn tất"
             : state === "doing"
               ? " · Đang thực hiện"
               : " · Chờ thực hiện";
 
-        return '<li class="' + state + '"><b>' + esc(step.t) + "</b><small>" + step.p + "%" + suffix + "</small></li>";
-      }).join("");
+        stepsHtml.push(
+          '<li class="' + state + '"><b>' + esc(step.t) + "</b><small>" + step.p + "%" + stepSuffix + "</small></li>"
+        );
+
+        const chipCls = meta.cls ? "chip " + meta.cls : "chip";
+        chipsHtml.push(
+          '<span class="' + chipCls + '"><i aria-hidden="true"></i>' + esc(step.task) + " · " + meta.label + "</span>"
+        );
+      }
+
+      $("steps").innerHTML = stepsHtml.join("");
+      $("chips").innerHTML = chipsHtml.join("");
     }
 
     function setProgress(value) {
@@ -572,7 +574,7 @@
       $("pct").textContent = p + "%";
       $("fg").style.strokeDashoffset = (326.7 * (1 - p / 100)).toFixed(2);
       $("pb").setAttribute("aria-valuenow", String(p));
-      renderSteps(p);
+      renderStepsAndTasks(p);
     }
 
     // Xử lý thời gian dự kiến (validate tham số ?t= trước khi dùng)
